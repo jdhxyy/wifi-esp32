@@ -386,6 +386,8 @@ static void connect(void) {
     wifi_config_t wifiConfig = {
         .sta = {
             .threshold.authmode = connectInfo.Authmode,
+            // ESP-IDF的WPA3兼容模式对于WIFI7支持较差，禁用该模式
+            .disable_wpa3_compatible_mode = 1,
             .pmf_cfg = {
                 .capable = true,
                 .required = false},
